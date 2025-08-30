@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>リンク作成ツール[β版]</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: black;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background-color: #111;
+        }
+        h1 {
+            font-size: 1.5em;
+        }
+        input[type="file"] {
+            margin: 20px 0;
+            padding: 10px;
+            color: #ccc;
+            background-color: #222;
+            border: 1px solid #444;
+            border-radius: 4px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        #output-area {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #555;
+            border-radius: 4px;
+            background-color: #222;
+        }
+        #output-area a {
+            color: #88ccff;
+            word-wrap: break-word; /* 長いURLでもはみ出さないように */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>下にリンク化させたい画像を貼ってください</h1>
+        <input type="file" id="image-upload" accept="image/*">
+        <a class="btn" id="link-btn">リンク化させる</a>
+        <div id="output-area">
+            ここにリンクが表示されます。
+        </div>
+    </div>
+    <script>
+        const imageUpload = document.getElementById('image-upload');
+        const linkBtn = document.getElementById('link-btn');
+        const outputArea = document.getElementById('output-area');
+
+        linkBtn.addEventListener('click', () => {
+            const file = imageUpload.files[0];
+            if (!file) {
+                alert('ファイルを先に選択してください。');
+                return;
+            }
+
+            // FileReaderを使って画像を読み込む
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const imageUrl = e.target.result;
+                const linkElement = document.createElement('a');
+                linkElement.href = imageUrl;
+                linkElement.textContent = '生成されたリンク';
+                linkElement.download = file.name; // ファイル名を指定してダウンロード
+
+                outputArea.innerHTML = '<h4>生成されたリンク:</h4>';
+                outputArea.appendChild(linkElement);
+            };
+
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+</html>
